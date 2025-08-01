@@ -118,13 +118,15 @@ const App = () => {
 
   const handleWhatsAppOrder = async (product, observacoes = '') => {
     try {
-      const response = await fetch(`${backendUrl}/api/whatsapp/order`, {
+      // Build query parameters for the WhatsApp endpoint
+      const params = new URLSearchParams({
+        product_id: product.id,
+        observacoes: observacoes
+      });
+      
+      const response = await fetch(`${backendUrl}/api/whatsapp/order?${params}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          product_id: product.id,
-          observacoes
-        })
+        headers: { 'Content-Type': 'application/json' }
       });
 
       const data = await response.json();
