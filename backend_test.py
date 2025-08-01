@@ -132,17 +132,14 @@ class CatalogoVirtualAPITester:
             print("❌ Skipping WhatsApp test - no product ID available")
             return False, {}
         
-        order_data = {
-            "product_id": self.created_product_id,
-            "observacoes": "Sem cebola, por favor"
-        }
+        # WhatsApp endpoint expects query parameters
+        endpoint = f"api/whatsapp/order?product_id={self.created_product_id}&observacoes=Sem cebola, por favor"
         
         success, response = self.run_test(
             "Generate WhatsApp Order", 
             "POST", 
-            "api/whatsapp/order", 
-            200, 
-            data=order_data
+            endpoint, 
+            200
         )
         
         if success and 'whatsapp_url' in response:
