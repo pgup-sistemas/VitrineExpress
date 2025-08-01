@@ -100,6 +100,8 @@ async def create_product(product: Product):
 async def update_product(product_id: str, product: Product):
     try:
         product_dict = product.dict()
+        # Remove id from update dict to avoid overwriting it
+        product_dict.pop('id', None)
         product_dict["updated_at"] = datetime.now()
         
         result = products_collection.update_one(
